@@ -5,16 +5,20 @@
 
 #include "../common/shape.hpp"
 
-class Diamond: public Shape, rectangle_t
+namespace haidov
 {
-public:
-  Diamond(float width, float height, point_t pos);
-  float getArea() const noexcept override;
-  rectangle_t getFrameRect() const noexcept override;
-  void move(point_t shift) noexcept override;
-  void move(float shift_x, float shift_y) noexcept override;
-  void scale(float coef) noexcept override;
-  std::ostream &serialize(std::ostream &os) const noexcept override;
-};
+  class Diamond: public Shape, rectangle_t
+  {
+  public:
+    Diamond(float width, float height, point_t pos);
+    float getArea() const noexcept override;
+    rectangle_t getFrameRect() const noexcept override;
+    void move(point_t shift) noexcept override;
+    void move(float shift_x, float shift_y) noexcept override;
+    void scale(float coef) noexcept override;
+    std::ostream &serialize(std::ostream &os) const noexcept override;
+    Shape *clone() const override;
+  };
+}
 
 #endif
